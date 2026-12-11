@@ -1,6 +1,7 @@
 import knex from "knex";
 import process from "process";
 import "../../env.js";
+
 export const db = knex({
   client: process.env.DB_CLIENT,
   connection: {

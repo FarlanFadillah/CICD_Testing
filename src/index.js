@@ -2,6 +2,7 @@ import express from "express";
 import morgan from "morgan";
 import cors from "cors";
 import router from "./routes.js";
+import { globalErrorHandler } from "./shared/middlewares/error.middleware.js";
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.get("/api/v1/testing", (req, res, next) => {
     message: "Server runing",
   });
 });
+
+app.use(globalErrorHandler);
 
 app.listen(3000, (err) => {
   if (err) console.log(err);

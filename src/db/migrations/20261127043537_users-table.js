@@ -5,7 +5,7 @@
 export async function up(knex) {
   await knex.schema.createTableIfNotExists("users", (table) => {
     table.increments("id").primary();
-    table.string("username", 36).notNullable();
+    table.string("username", 36).notNullable().unique();
     table.string("hash").notNullable();
     table.string("email");
   });
